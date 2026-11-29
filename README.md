@@ -135,7 +135,52 @@ npm run build
 
 ---
 
-## 8. Authoritative References & Guidelines
+## 8. GitHub Pages Deployment
+
+MealBridge is fully configured for automated continuous deployment to **GitHub Pages** using GitHub Actions.
+
+### Deployment URL Format
+```
+https://<YOUR-GITHUB-USERNAME>.github.io/MealBridge/
+```
+
+### How to Enable GitHub Pages
+1. Go to your GitHub repository: **`https://github.com/<YOUR-USERNAME>/MealBridge`**
+2. Click **Settings** (top navigation).
+3. In the left sidebar, click **Pages** (under the "Code and automation" section).
+4. Under **Build and deployment**:
+   - **Source**: Select **`GitHub Actions`** (from the dropdown).
+5. Push your code to the `main` branch. The deployment workflow will trigger automatically!
+
+### Automated Deployment Workflow
+- The deployment is orchestrated via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+- **Triggers**: Runs automatically on every push to the `main` branch, or manually via `workflow_dispatch`.
+- **Steps**:
+  1. Checks out the code (`actions/checkout@v4`).
+  2. Sets up Node.js v20 with npm caching.
+  3. Installs dependencies using `npm ci`.
+  4. Runs typecheck (`tsc --noEmit`) and unit tests (`npm test`).
+  5. Builds the production bundle (`npm run build`) with base path `/MealBridge/`.
+  6. Deploys artifact directory `dist` to GitHub Pages via official `actions/deploy-pages@v4`.
+
+### Manual Deployment Trigger
+To trigger a deployment manually without pushing a commit:
+1. Navigate to the **Actions** tab in your repository.
+2. Click **Deploy MealBridge to GitHub Pages** in the left sidebar.
+3. Click the **Run workflow** dropdown button, select branch `main`, and click **Run workflow**.
+
+### Routing & Static Hosting Considerations
+- The application uses `HashRouter` (`createHashRouter`) for 100% reliable static hosting on GitHub Pages subpaths.
+- This ensures that page refreshes, direct links (e.g. `/#/food-board`, `/#/tracker`), and browser forward/back buttons work without requiring complex 404 rewrite hacks or server-side redirection rules.
+
+### Troubleshooting
+- **Build fails on npm ci**: Ensure `package-lock.json` is committed and up to date with `package.json`.
+- **404 on initial page visit**: Ensure GitHub Pages source is set to **GitHub Actions** in repository settings, and check that the first workflow run in the Actions tab completed with a green checkmark.
+- **Assets failing to load**: Ensure Vite's base path in `vite.config.ts` matches `/MealBridge/` in production builds.
+
+---
+
+## 9. Authoritative References & Guidelines
 1. **FSSAI** — *Food Safety and Standards (Recovery and Distribution of Surplus Food) Regulations, 2019*.
 2. **WHO** — *Five Keys to Safer Food Manual for Food Handlers*.
 3. **UNEP** — *Food Waste Index Report 2024*.

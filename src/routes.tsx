@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createHashRouter } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { FoodBoard } from './pages/FoodBoard';
@@ -12,7 +12,7 @@ import { FoodRescueSimulator } from './pages/FoodRescueSimulator';
 import { About } from './pages/About';
 import { NotFound } from './pages/NotFound';
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
   {
     path: '/',
     element: <Layout />,
