@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- MealBridge Redesigned Brand Icon -->
+  <rect width="48" height="48" rx="14" fill="#B74332"/>
+  <!-- Connecting Arch Bridge -->
+  <path d="M8 32C13 18 35 18 40 32" stroke="#F2B544" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M14 30.5H34" stroke="#F2B544" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 2" opacity="0.85"/>
+  <!-- Nourishment Community Bowl -->
+  <path d="M17 26C17 31.5228 20.134 35 24 35C27.866 35 31 31.5228 31 26H17Z" fill="#FFF6DD"/>
+  <!-- Sprout / Nourishment Leaves -->
+  <path d="M24 23C21 19 18 20 18 23C19 25 22 25 24 23Z" fill="#7C9A6D"/>
+  <path d="M24 23C27 17 31 18 30 21C29 24 26 25 24 23Z" fill="#F2B544"/>
+  <circle cx="24" cy="15.5" r="2.2" fill="#FFF6DD"/>
+</svg>

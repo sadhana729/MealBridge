@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   THEME DESIGN TOKENS
+   Theme A: Tomato & Butter (Default)
+   Theme B: Midnight Plum & Peach
+   ========================================================================= */
+
+:root,
+[data-theme="tomato-butter"] {
+  /* Core brand palette */
+  --color-primary: #B74332;          /* Rich Tomato Red */
+  --color-primary-light: #C95645;
+  --color-primary-dark: #983324;
+  --color-primary-subtle: rgba(183, 67, 50, 0.12);
+
+  --color-accent: #F2B544;           /* Warm Golden Butter / Yellow */
+  --color-accent-light: #F7C86E;
+  --color-accent-dark: #D49929;
+  --color-accent-subtle: rgba(242, 181, 68, 0.18);
+
+  --color-secondary: #7C9A6D;        /* Basil / Sage Green */
+  --color-secondary-light: #97B289;
+  --color-secondary-dark: #638054;
+  --color-secondary-subtle: rgba(124, 154, 109, 0.18);
+
+  --color-background: #FFF6DD;       /* Warm Butter Cream */
+  --color-surface-alt: #F8EDD1;       /* Sand Warm Accent */
+  --color-surface-card: #FFFFFF;
+  --color-border: #EADBBE;           /* Warm Sand Border */
+
+  --color-text: #342F29;             /* Warm Charcoal Ink */
+  --color-text-muted: #6C645B;
+  --color-text-subtle: #8F867A;
+}
+
+[data-theme="midnight-plum"] {
+  /* Core brand palette */
+  --color-primary: #4C315B;          /* Midnight Plum */
+  --color-primary-light: #614073;
+  --color-primary-dark: #372143;
+  --color-primary-subtle: rgba(76, 49, 91, 0.12);
+
+  --color-accent: #E9A58D;           /* Warm Peach */
+  --color-accent-light: #F2BCA7;
+  --color-accent-dark: #CE866D;
+  --color-accent-subtle: rgba(233, 165, 141, 0.18);
+
+  --color-secondary: #C5A6D2;        /* Soft Lilac / Plum Tint */
+  --color-secondary-light: #D8C0E2;
+  --color-secondary-dark: #AC88BD;
+  --color-secondary-subtle: rgba(197, 166, 210, 0.22);
+
+  --color-background: #FFF4EA;       /* Soft Peach Cream Canvas */
+  --color-surface-alt: #F9E7D8;       /* Subtle Warm Plum Mist */
+  --color-surface-card: #FFFFFF;
+  --color-border: #E8D3C4;           /* Soft Rose-Sand Border */
+
+  --color-text: #302A35;             /* Deep Plum Charcoal Ink */
+  --color-text-muted: #685E70;
+  --color-text-subtle: #8D8197;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: 'DM Sans', sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    @apply antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--color-primary);
+    @apply tracking-tight;
+  }
+}
+
+/* Custom subtle animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bounceSubtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounceSubtle 4s ease-in-out infinite;
+}
